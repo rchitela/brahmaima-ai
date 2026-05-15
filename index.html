@@ -6,6 +6,69 @@
     <title>Brahmaima LLC | AI/ML & Enterprise IT Solutions</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Adding specific styles for the form that match the existing theme */
+        .contact-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1f26;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: var(--accent-dim);
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -14,7 +77,7 @@
             <ul class="nav-links">
                 <li><a href="#services">Services</a></li>
                 <li><a href="#sectors">Sectors</a></li>
-                <li><a href="mailto:contactus@brahmaima.com">Contact Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
             </ul>
         </nav>
     </header>
@@ -27,7 +90,7 @@
             <p>Architecting high-scale AI/ML workflows and secure enterprise ecosystems for Healthcare, Telecom, and Beyond.</p>
             <div class="hero-btns">
                 <a href="#services" class="btn-primary">Explore Solutions</a>
-                <a href="mailto:contactus@brahmaima.com" class="btn-secondary">Get in Touch</a>
+                <a href="#contact" class="btn-secondary">Get in Touch</a>
             </div>
         </div>
     </section>
@@ -80,12 +143,58 @@
         </div>
     </section>
 
-    <section id="contact-us" class="services" style="background: #0c0f14; text-align: center;">
+    <section id="contact" class="services" style="background: #0c0f14;">
         <div class="section-header">
             <h2>Contact Us</h2>
-            <p>Ready to integrate intelligence into your enterprise? Reach out to our expert team.</p>
-            <br>
-            <a href="mailto:contactus@brahmaima.com" class="btn-primary">Email Us: contactus@brahmaima.com</a>
+            <p>Tell us about your project or inquiry, and we will get back to you shortly.</p>
+        </div>
+        
+        <div class="contact-form-container">
+            <form action="mailto:contactus@brahmaima.com" method="post" enctype="text/plain">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fname">First Name</label>
+                        <input type="text" id="fname" name="First Name" placeholder="Your first name.." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name</label>
+                        <input type="text" id="lname" name="Last Name" placeholder="Your last name.." required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" placeholder="email@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="Phone" placeholder="+1 (xxx) xxx-xxxx">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company Name</label>
+                    <input type="text" id="company" name="Company" placeholder="Your organization">
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service of Interest</label>
+                    <select id="service" name="Service of Interest">
+                        <option value="AI/ML Solutions">AI/ML Solutions</option>
+                        <option value="IVR Solutions">IVR Solutions</option>
+                        <option value="CyberSecurity & IAM/PAM Solutions">CyberSecurity & IAM/PAM Solutions</option>
+                        <option value="CMS & AEM Solutions">CMS & AEM Solutions</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="concern">Tell Us More About Your Concern</label>
+                    <textarea id="concern" name="Concern Description" maxlength="1500" placeholder="Please describe your requirements (max 1500 words)..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </form>
         </div>
     </section>
 
